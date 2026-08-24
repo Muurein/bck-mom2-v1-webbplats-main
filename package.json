@@ -1,22 +1,31 @@
 {
   "name": "bck-mom2-v1-webbplats",
   "version": "1.0.0",
-  "source": "src/html/index.html",
-  "browserslist": "> 0.5%, last 2 versions, not dead",
+  "description": "Sidan låter användaren fylla i tidigare arbetslivserfarenheter via ett formulär. Datan visas sedan på startsidan och sparas i en databas skapad med hjälp av Render och Postgres.",
+  "keywords": [],
+  "homepage": "https://github.com/Muurein/bck-mom2-v1-webbplats-main#readme",
+  "bugs": {
+    "url": "https://github.com/Muurein/bck-mom2-v1-webbplats-main/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Muurein/bck-mom2-v1-webbplats-main.git"
+  },
+  "license": "ISC",
+  "author": "Amanda Thim",
+  "type": "commonjs",
   "scripts": {
     "start": "parcel",
     "build": "parcel build"
   },
-  "keywords": [],
-  "author": "Amanda Thim",
-  "license": "ISC",
-  "description": "",
+  "dependencies": {
+    "sass": "^1.92.1",
+    "scss": "^0.2.4"
+  },
   "devDependencies": {
     "@parcel/transformer-sass": "^2.13.3",
     "parcel": "^2.13.3"
   },
-  "dependencies": {
-    "sass": "^1.92.1",
-    "scss": "^0.2.4"
-  }
+  "source": "src/html/index.html",
+  "browserslist": "> 0.5%, last 2 versions, not dead"
 }

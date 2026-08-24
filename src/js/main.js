@@ -3,18 +3,32 @@ let headersList = {
     "Content-Type": "application/json"
 }
 
+// app.use(cors({
+//     origin: "http://127.0.0.1:5501",
+//     methods: ["GET", "POST", "PUT", "DELETE"],
+// }));
+
 
 const url = "http://localhost:8000/api/jobs";
 
 
 
 window.onload = () => {
-    getJob().then(result => {
-        render(result);
-    });
+
+    const containerEl = document.getElementById("container");
+
+    if (containerEl) {
+        getJob().then(result => {
+            render(result);
+        });
+    }
 
     //hämta formuläret
-    document.getElementById("form").addEventListener("submit", createJobForm); 
+    const formEl = document.getElementById("form");
+
+    if (formEl) {
+        formEl.addEventListener("submit", createJobForm);
+    }
 }
 
 //hämta jobb
@@ -55,6 +69,15 @@ async function createJob(companyName, jobTitle, endDate, description) {
         });
 
         const data = await response.json();
+        
+        //felmeddelande
+        if (!response.ok) {
+            document.getElementById("error-message").textContent = data.message;
+        } 
+
+        //uppdaterar lista
+        getJob().then(render);
+        
     } catch(error) {
         console.log("Ett fel har uppstått vid skapandet av jobb: ", error);
     }
@@ -83,6 +106,11 @@ function createJobForm(event) {
     const jobTitle = document.getElementById("jobTitle").value;
     const endDate = document.getElementById("endDate").value;
     const description = document.getElementById("description").value;
+
+    if (!companyName || !jobTitle || !endDate || !description) {
+        document.getElementById("error-message").textContent = "Alla fält måste fyllas i";
+        return;
+    }
 
     createJob(companyName, jobTitle, endDate, description);
 }  
@@ -127,6 +155,7 @@ function render(jobs) {
         //ta bort-knapp
         const deleteButtonEl = document.createElement("button");
         deleteButtonEl.textContent = "Ta bort jobb";
+        deleteButtonEl.classList.add("remove-button");
 
         //ta bort jobb vid klick och sedan uppdatera listan
         deleteButtonEl.onclick = () => {

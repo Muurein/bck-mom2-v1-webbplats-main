@@ -6,7 +6,7 @@
     <meta http-equiv="Access-Control-Allow-Origin" content="*" />
     <title>Moment 2 - formulär</title>
 
-    <link rel="stylesheet" href="../css/main.scss">
+    <link rel="stylesheet" href="../css/main.css">
     <script src="../js/main.js" type="module"></script>
     
 </head>
@@ -30,28 +30,29 @@
             <div>
                 <label for="companyName">Företagsnamn:</label>
                 <br>
-                <input type="text" id="companyName" name="companyName" value="Ex. Tullverket">
+                <input type="text" id="companyName" name="companyName" placeholder="Ex. Tullverket">
             </div>
 
             <div>
                 <label for="jobTitle">Jobbtitel:</label>
                 <br>
-                <input type="text" id="jobTitle" name="jobTitle" value="Ex. Administratör">
+                <input type="text" id="jobTitle" name="jobTitle" placeholder="Ex. Administratör">
             </div>
             
             <div>
                 <label for="endDate">Avslutningsdatum:</label>
                 <br>
-                <input type="text" id="endDate" name="endDate" value="Ex. 2022-07-31">
+                <input type="text" id="endDate" name="endDate" placeholder="Ex. 2022-07-31">
             </div>
             
             <div>
                 <label for="description">Jobbeskrivning:</label>
                 <br>
-                <input type="text" id="description" name="description" value="Ex. Handläggde ärenden">
+                <input type="text" id="description" name="description" placeholder="Ex. Handläggde ärenden">
             </div>
 
             <input class="add-job" type="submit" value="Lägg till jobb">
+            <p id="error-message"></p>
         </form>
 
         <aside>
